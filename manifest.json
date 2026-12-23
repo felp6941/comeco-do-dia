@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Começo do Dia",
+  "version": "0.1.0",
+  "description": "Um painel para começar o dia: clima do almoço, notícias, favoritos e as abas de ontem guardadas.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "tabs", "topSites"],
+  "host_permissions": ["https://news.google.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Abrir o Começo do Dia" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

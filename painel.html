@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Começo do Dia</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p id="data"></p>
+      <h1 id="saudacao"></h1>
+      <label for="prioridade">Por onde começo hoje?</label>
+      <input id="prioridade" type="text" maxlength="140" placeholder="Escreva uma única prioridade" autocomplete="off">
+    </header>
+
+    <section id="abas" aria-labelledby="t-abas">
+      <div class="linha">
+        <div>
+          <h2 id="t-abas">Abas abertas</h2>
+          <p id="abas-texto"></p>
+        </div>
+        <button id="guardar" class="principal" type="button">Guardar e fechar</button>
+      </div>
+      <p id="abas-aviso" role="status"></p>
+      <div id="guardadas"></div>
+    </section>
+
+    <div class="colunas">
+      <section aria-labelledby="t-noticias">
+        <h2 id="t-noticias">Notícias</h2>
+        <div id="temas" class="temas" role="group" aria-label="Tema das notícias"></div>
+        <ol id="noticias" aria-live="polite"></ol>
+      </section>
+
+      <div>
+        <section aria-labelledby="t-clima">
+          <h2 id="t-clima">Almoço</h2>
+          <div id="clima" aria-live="polite"></div>
+          <form id="form-cidade" class="campos">
+            <input id="cidade" type="text" placeholder="Sua cidade" aria-label="Sua cidade" required>
+            <button type="submit">Buscar</button>
+          </form>
+          <div id="cidades"></div>
+        </section>
+
+        <section aria-labelledby="t-favoritos">
+          <h2 id="t-favoritos">Favoritos</h2>
+          <div id="favoritos"></div>
+          <details>
+            <summary>Adicionar site</summary>
+            <form id="form-favorito" class="campos empilhado">
+              <input id="fav-url" type="text" placeholder="exemplo.com.br" aria-label="Endereço do site" required>
+              <input id="fav-nome" type="text" placeholder="Nome (opcional)" aria-label="Nome do site">
+              <select id="fav-categoria" aria-label="Categoria"></select>
+              <button type="submit">Adicionar</button>
+              <p id="fav-erro" role="alert"></p>
+            </form>
+          </details>
+        </section>
+
+        <section id="sec-sugestoes" aria-labelledby="t-sugestoes" hidden>
+          <h2 id="t-sugestoes">Você visita bastante</h2>
+          <ul id="sugestoes" class="links"></ul>
+        </section>
+      </div>
+    </div>
+    <footer>Notícias: Google Notícias. Clima: <a href="https://open-meteo.com/">Open-Meteo</a>. Favoritos e abas ficam só neste navegador.</footer>
+  </main>
+  <script src="painel.js"></script>
+</body>
+</html>
